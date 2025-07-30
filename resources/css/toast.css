@@ -1,0 +1,49 @@
+/* --- Toast Notification Styling --- */
+.toast-glow {
+    background: rgba(18, 18, 18, 0.95) !important; /* Dark, slightly transparent background */
+    backdrop-filter: blur(15px) !important; /* Blur effect */
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(74, 222, 128, 0.3) !important; /* Subtle green border (default for success) */
+    border-radius: 0.75rem !important; /* Rounded corners */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7), 0 0 30px rgba(74, 222, 128, 0.5) !important; /* Strong shadow with green glow */
+    color: #fdfdfd !important; /* White text */
+    overflow: hidden; /* For header glow */
+}
+
+/* Default success header */
+.toast-header-glow-success {
+    background: linear-gradient(90deg, #4ade80, #7873f5) !important; /* Green to purple gradient */
+    color: #fdfdfd !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+    padding: 0.75rem 1rem !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4); /* Subtle text glow */
+}
+
+/* Error header styling */
+.toast-header-glow-error {
+    background: linear-gradient(90deg, #ef4444, #dc2626) !important; /* Red gradient for errors */
+    color: #fdfdfd !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+    padding: 0.75rem 1rem !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4); /* Subtle text glow */
+}
+
+.toast-header-glow-success .btn-close,
+.toast-header-glow-error .btn-close {
+    filter: invert(1) grayscale(1) brightness(2) !important; /* Make close button white */
+    opacity: 0.8 !important;
+    transition: opacity 0.2s ease !important;
+}
+
+.toast-header-glow-success .btn-close:hover,
+.toast-header-glow-error .btn-close:hover {
+    opacity: 1 !important;
+}
+
+.toast-body-glow {
+    background: transparent !important; /* Inherit from toast-glow */
+    color: #e0e0e0 !important; /* Slightly muted white for body text */
+    padding: 1rem !important;
+}

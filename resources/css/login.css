@@ -1,0 +1,107 @@
+
+.login-bg {
+    background-image: url('/images/login-bg-img.webp');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 1rem;
+}
+
+.login-heading-text {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    padding: 0 1rem;
+}
+
+
+.login-card {
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    padding: 2rem;
+    max-width: 400px;
+    margin: 0 auto 2rem auto;
+    width: 90%;
+}
+
+
+.login-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-form-group {
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.login-form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #333;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(255, 140, 0, 0.1);
+    transition: box-shadow 0.2s;
+    margin-left: -7%;
+
+}
+
+.login-form-control:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #ff9800;
+    background: #fffbe6;
+    margin-left: -7%;
+}
+
+.login-label {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.login-btn-primary {
+    background: linear-gradient(90deg, #ff9800 0%, #ff5722 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 10px;
+}
+
+.login-btn-primary:hover {
+    background: linear-gradient(90deg, #ff5722 0%, #ff9800 100%);
+}
+
+.login-a {
+    color: #ffffff;
+    font-weight: 500;
+    margin-left: 150px;
+}
+
+.login-a:hover {
+    color: #ff5722;
+    text-decoration: underline;
+}
+
+.login-error-msg {
+    color: #bd0000;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}

@@ -1,0 +1,98 @@
+/* Main container for the Not Supported page */
+.not-supported-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensure it takes full viewport height */
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Inter', sans-serif; /* Using Inter for consistency */
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); /* Dark, subtle gradient background */
+    color: #f0f0f0; /* Light text color */
+    overflow: hidden; /* Hide overflow from pseudo-elements */
+    position: relative; /* For background animation */
+}
+
+/* Background animation for the main container */
+.not-supported-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 30%, rgba(255, 110, 196, 0.08), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(74, 222, 128, 0.08), transparent 40%);
+    animation: background-move 20s linear infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Re-using the background-move animation from previous CSS */
+@keyframes background-move {
+    0% { transform: translate(0%, 0%); }
+    100% { transform: translate(-25%, -25%); }
+}
+
+/* Card/Content wrapper styling */
+.not-supported-card {
+    position: relative;
+    z-index: 1; /* Ensure content is above background animation */
+    background: rgba(18, 18, 18, 0.85); /* Slightly darker, more opaque background */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Subtle border */
+    border-radius: 1rem; /* More rounded corners */
+    padding: 3rem 2rem;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7), 0 0 40px rgba(120, 115, 245, 0.4); /* Stronger shadow with purple glow */
+    max-width: 500px; /* Limit max width for readability */
+    width: 90%; /* Responsive width */
+    transform: translateY(0);
+    animation: card-fade-in 1s ease-out forwards; /* Fade-in animation */
+}
+
+/* Card fade-in animation */
+@keyframes card-fade-in {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Glowing top border for the card */
+.not-supported-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 300%;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6ec4, #7873f5, #4ade80, #ff6ec4);
+    animation: navbar-glow 8s linear infinite; /* Re-using navbar glow animation */
+    z-index: 1;
+    opacity: 0.7;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}
+
+/* Heading styling */
+.not-supported-heading {
+    font-size: 3.5rem; /* Larger heading */
+    font-weight: 800; /* Extra bold */
+    color: #fdfdfd;
+    text-shadow: 0 0 15px #ff6ec4, 0 0 30px #7873f5; /* Stronger glow */
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em; /* Slightly spaced out letters */
+}
+
+/* Paragraph text styling */
+.not-supported-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #c0c0c0; /* Slightly muted white */
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.1); /* Very subtle text shadow */
+}
+
+.not-supported-text:last-child {
+    margin-bottom: 0;
+}

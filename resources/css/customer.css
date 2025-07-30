@@ -1,0 +1,174 @@
+.glow-text {
+    text-shadow: 0 0 10px #ff6ec4, 0 0 20px #7873f5;
+}
+
+.glow-border {
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.5), 0 0 20px rgba(255, 105, 180, 0.3);
+}
+
+.customer-table-wrapper {
+    position: relative;
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+    border-radius: 0.5rem;
+}
+
+.customer-table-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(255, 110, 196, 0.05), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(74, 222, 128, 0.05), transparent 40%);
+    animation: background-move 20s linear infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes background-move {
+    0% { transform: translate(0%, 0%); }
+    100% { transform: translate(-25%, -25%); }
+}
+
+.customer-table {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    color: #fdfdfd;
+    
+    --bs-table-bg: transparent;
+    --bs-table-color: inherit;
+    --bs-table-border-color: rgba(255, 255, 255, 0.1);
+
+    table-layout: fixed;
+    width: 100%; 
+}
+
+.customer-table thead {
+    background: linear-gradient(90deg, #6b46c1, #ec4899);
+    color: #fdfdfd;
+}
+
+.customer-table th {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4); 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+    /* --- IMPORTANT: Set column widths for fixed layout --- */
+    /* Adjust these percentages as needed to balance your columns */
+    &:nth-child(1) { width: 5%; }   /* # */
+    &:nth-child(2) { width: 25%; }  /* Name */
+    &:nth-child(3) { width: 30%; }  /* Email */
+    &:nth-child(4) { width: 20%; }  /* Phone */
+    &:nth-child(5) { width: 20%; }  /* Actions */
+}
+
+.customer-table tbody tr {
+    background-color: rgba(30, 30, 30, 0.6);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.customer-table tbody tr:nth-child(even) {
+    background-color: rgba(25, 25, 25, 0.6);
+}
+
+.customer-table tbody tr:hover {
+    background-color: rgba(45, 45, 45, 0.8);
+    box-shadow: 0 0 15px rgba(120, 115, 245, 0.4);
+    z-index: 2; 
+}
+
+.customer-table td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e0e0e0; 
+    
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.customer-action-button {
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+.customer-action-button.edit {
+    color: #60a5fa;
+}
+
+.customer-action-button.delete {
+    color: #ef4444;
+}
+
+.customer-action-button:hover {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.customer-action-button.edit:hover {
+    background: rgba(96, 165, 250, 0.1); 
+}
+
+.customer-action-button.delete:hover {
+    background: rgba(239, 68, 68, 0.1); 
+}
+
+.no-customers-message {
+    color: #a0a0a0;
+    font-style: italic;
+    padding: 1.5rem;
+}
+
+
+.add-customer-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem; 
+    padding: 0.75rem 1.5rem; 
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fdfdfd; 
+    background: linear-gradient(90deg, #4ade80, #7873f5); 
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 20px rgba(74, 222, 128, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden; 
+    z-index: 1; 
+    margin-left: 88%;
+    margin-top: 1%;
+}
+
+.add-customer-button:hover {
+    background: linear-gradient(90deg, #7873f5, #4ade80); 
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 30px rgba(120, 115, 245, 0.7); 
+    transform: translateY(-2px); 
+}
+
+.add-customer-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.15); 
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease-out, height 0.4s ease-out;
+    z-index: -1;
+}
+
+.add-customer-button:hover::before {
+    width: 200%;
+    height: 200%;
+}

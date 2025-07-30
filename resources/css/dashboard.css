@@ -1,0 +1,67 @@
+/* General Text Glow (re-used from other components) */
+.glow-text {
+    text-shadow: 0 0 10px #ff6ec4, 0 0 20px #7873f5;
+}
+
+/* User Count Card Styling */
+.user-count-card {
+    background: rgba(18, 18, 18, 0.85); /* Dark background with transparency */
+    backdrop-filter: blur(15px); /* Blur effect */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+    border-radius: 1rem; /* Rounded corners */
+    padding: 2.5rem 3rem; /* Generous padding */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7), 0 0 40px rgba(74, 222, 128, 0.5); /* Strong shadow with green glow */
+    text-align: center;
+    max-width: 350px; /* Limit card width */
+    width: 100%; /* Responsive width */
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.user-count-card:hover {
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 60px rgba(120, 115, 245, 0.7); /* Stronger glow on hover */
+    transform: translateY(-5px); /* Slight lift on hover */
+}
+
+/* Animated subtle background for the card */
+.user-count-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 30%, rgba(255, 110, 196, 0.05), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(74, 222, 128, 0.05), transparent 40%);
+    animation: background-move 20s linear infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Re-using the background-move animation from previous CSS (ensure this is globally available or copied) */
+@keyframes background-move {
+    0% { transform: translate(0%, 0%); }
+    100% { transform: translate(-25%, -25%); }
+}
+
+.user-count-card .card-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fdfdfd;
+    text-shadow: 0 0 10px #ff6ec4, 0 0 20px #7873f5; /* Matching glow */
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.user-count-card .card-count {
+    font-size: 4rem; /* Large count number */
+    font-weight: 900; /* Extra bold */
+    color: #4ade80; /* Green color for the count */
+    text-shadow: 0 0 15px #4ade80, 0 0 25px rgba(74, 222, 128, 0.7); /* Strong green glow */
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
