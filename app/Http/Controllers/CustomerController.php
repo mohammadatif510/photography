@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendCustomerAccountOpeningJob;
+use App\Jobs\SendCustomerAccountUpdatJob;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
@@ -10,6 +12,7 @@ class CustomerController extends Controller
 {
     public function index()
     {
+      
         $customers = auth()->user()->get();
         return Inertia::render('Customer/Index', [
             'customers' => $customers,
@@ -28,6 +31,8 @@ class CustomerController extends Controller
 
         $customer = auth()->user()->create($data);
      
+        SendCustomerAccountOpeningJob::dispatch($customer);
+
         return redirect()->route('customer')->with('success', 'Customer created successfully.');
     }
 
@@ -41,6 +46,8 @@ class CustomerController extends Controller
 
         $customer = auth()->user()->findOrFail($id);
         $customer->update($data);
+
+        SendCustomerAccountUpdatJob::dispatch($customer);
 
         return redirect()->route('customer')->with('success', 'Customer updated successfully.');
     }

@@ -20,7 +20,7 @@ export default function Navbar() {
                     <Nav.Link as={Link} className="nav-glow-link" href={route('customer')}>Customer</Nav.Link>
                 </Nav.Item>
                 <Nav.Item>
-                    <Nav.Link className="nav-glow-link">Album</Nav.Link>
+                    <Nav.Link as={Link} className="nav-glow-link" href={ route('album') }>Album</Nav.Link>
                 </Nav.Item>
                 <Nav.Item>
                     <Nav.Link className="nav-glow-link">Package</Nav.Link>

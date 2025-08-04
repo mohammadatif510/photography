@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
@@ -23,6 +24,13 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/customer', 'store')->name('customer.store');
         Route::put('/customer/{id}', 'update')->name('customer.update');
         Route::delete('/customer/{id}', 'destroy')->name('customer.destroy');
+    });
+
+    Route::controller(AlbumController::class)->group(function () {
+        Route::get('/album', 'index')->name('album');
+        Route::post('/album', 'store')->name('album.store');
+        Route::put('/album/{id}', 'update')->name('album.update');
+        Route::delete('/album/{id}', 'destroy')->name('album.destroy');
     });
 
 });
